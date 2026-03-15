@@ -1,0 +1,63 @@
+{
+  "name": "be-dev-test",
+  "version": "1.0.0",
+  "description": "A simple test for Backend developers",
+  "main": "dist/server.js",
+  "directories": {
+    "test": "test"
+  },
+  "scripts": {
+    "dev": "npm run styles:build && concurrently \"npm run dev:api\" \"npm run dev:ui\"",
+    "dev:api": "tsx watch src/server.ts",
+    "dev:ui": "tsx watch src/ui-server.ts",
+    "clean": "node -e \"require('node:fs').rmSync('dist', { recursive: true, force: true })\"",
+    "build": "npm run clean && npm run styles:build && tsc -p tsconfig.json",
+    "start": "concurrently \"npm run start:api\" \"npm run start:ui\"",
+    "start:api": "node dist/server.js",
+    "start:ui": "node dist/ui-server.js",
+    "db:setup": "tsx src/scripts/db-setup.ts",
+    "import:customers": "tsx src/scripts/import-customers.ts",
+    "migration:generate": "node --require ts-node/register ./node_modules/typeorm/cli.js -d src/shared/infrastructure/persistence/typeorm-cli-data-source.ts migration:generate src/shared/infrastructure/persistence/migrations/InitCustomersSchema",
+    "migration:run": "node --require ts-node/register ./node_modules/typeorm/cli.js -d src/shared/infrastructure/persistence/typeorm-cli-data-source.ts migration:run",
+    "styles:build": "tailwindcss -i ./src/ui/styles.css -o ./public/styles.css --minify",
+    "styles:watch": "tailwindcss -i ./src/ui/styles.css -o ./public/styles.css --watch",
+    "test": "vitest run"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/catch-design/be-dev-test.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/catch-design/be-dev-test/issues"
+  },
+  "homepage": "https://github.com/catch-design/be-dev-test#readme",
+  "dependencies": {
+    "better-sqlite3": "^12.6.2",
+    "concurrently": "^9.2.1",
+    "cors": "^2.8.6",
+    "csv-parse": "^6.1.0",
+    "dotenv": "^17.3.1",
+    "express": "^5.2.1",
+    "reflect-metadata": "^0.2.2",
+    "typeorm": "^0.3.28",
+    "zod": "^4.3.6"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.2.1",
+    "@types/better-sqlite3": "^7.6.13",
+    "@types/cors": "^2.8.19",
+    "@types/express": "^5.0.6",
+    "@types/node": "^25.5.0",
+    "@types/supertest": "^7.2.0",
+    "supertest": "^7.2.2",
+    "tailwindcss": "^4.2.1",
+    "ts-node": "^10.9.2",
+    "tsx": "^4.21.0",
+    "typescript": "^5.9.3",
+    "vitest": "^4.1.0"
+  }
+}

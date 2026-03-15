@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Customer Directory</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="mx-auto flex min-h-screen max-w-7xl flex-col gap-6 px-4 py-8 sm:px-6 lg:px-8">
+      <section class="surface overflow-hidden">
+        <div class="grid gap-8 px-6 py-8 sm:px-8 lg:grid-cols-[1.4fr_0.8fr] lg:items-end">
+          <div class="space-y-5">
+            <div class="status-pill">CSV import + Express API + TypeORM</div>
+            <div class="space-y-3">
+              <p class="text-sm font-medium uppercase tracking-[0.3em] text-brand-100">Customer directory</p>
+              <h1 class="max-w-3xl text-4xl font-semibold tracking-tight text-white sm:text-5xl">
+                Browse imported customers with a cleaner Tailwind v4 UI
+              </h1>
+              <p class="max-w-2xl text-base leading-7 text-slate-300 sm:text-lg">
+                Search the imported dataset, adjust page size, and browse paginated results backed by the local
+                Express API.
+              </p>
+            </div>
+          </div>
+
+          <div class="grid gap-4 sm:grid-cols-3 lg:grid-cols-1">
+            <article class="rounded-2xl border border-white/10 bg-slate-950/40 p-5">
+              <p class="text-sm text-slate-400">API endpoint</p>
+              <p class="mt-2 text-lg font-semibold text-white">/api/customers</p>
+            </article>
+            <article class="rounded-2xl border border-white/10 bg-slate-950/40 p-5">
+              <p class="text-sm text-slate-400">Storage</p>
+              <p class="mt-2 text-lg font-semibold text-white">SQLite + TypeORM</p>
+            </article>
+            <article class="rounded-2xl border border-white/10 bg-slate-950/40 p-5">
+              <p class="text-sm text-slate-400">Frontend</p>
+              <p class="mt-2 text-lg font-semibold text-white">Tailwind CSS v4</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="surface px-6 py-6 sm:px-8">
+        <form id="filters" class="grid gap-4 lg:grid-cols-[1fr_180px_140px] lg:items-end">
+          <label class="space-y-2">
+            <span class="text-sm font-medium text-slate-200">Search customers</span>
+            <input
+              id="search"
+              name="search"
+              type="search"
+              placeholder="Try a name, company, city, or email"
+              class="field-control"
+            />
+          </label>
+
+          <label class="space-y-2">
+            <span class="text-sm font-medium text-slate-200">Page size</span>
+            <select id="limit" name="limit" class="field-control">
+              <option value="10">10</option>
+              <option value="25" selected>25</option>
+              <option value="50">50</option>
+              <option value="100">100</option>
+            </select>
+          </label>
+
+          <button type="submit" class="button-primary">Apply filters</button>
+        </form>
+      </section>
+
+      <section class="grid gap-4 md:grid-cols-[1fr_auto] md:items-center">
+        <div class="surface px-6 py-4">
+          <p id="status" class="text-sm text-slate-300">Loading customers...</p>
+        </div>
+        <div class="surface px-5 py-4">
+          <p id="pageLabel" class="text-sm font-medium text-slate-200">Page 1</p>
+        </div>
+      </section>
+
+      <section class="surface overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="min-w-full border-collapse">
+            <thead class="border-b border-white/10 bg-white/5">
+              <tr>
+                <th class="table-head">ID</th>
+                <th class="table-head">Name</th>
+                <th class="table-head">Email</th>
+                <th class="table-head">Company</th>
+                <th class="table-head">City</th>
+                <th class="table-head">Title</th>
+              </tr>
+            </thead>
+            <tbody id="customers" class="divide-y divide-white/8"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <button id="previousPage" type="button" class="button-secondary">Previous page</button>
+        <p class="text-center text-sm text-slate-400">Customer results are loaded asynchronously from the API.</p>
+        <button id="nextPage" type="button" class="button-secondary">Next page</button>
+      </section>
+    </main>
+
+    <script src="/app-config.js"></script>
+    <script src="/app.js" defer></script>
+  </body>
+</html>
